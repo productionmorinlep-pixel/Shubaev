@@ -1,0 +1,1196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #1a1a1a;
+    --white: #ffffff;
+    --gray-light: #f5f5f5;
+    --gray: #e5e5e5;
+    --gray-dark: #a0a0a0;
+    --blue: #0066cc;
+    --blue-light: #e6f0ff;
+    --shadow: 0 2px 8px rgba(0,0,0,0.04);
+    --shadow-hover: 0 10px 30px rgba(0,102,204,0.1);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Темная тема */
+body.dark-theme {
+    --black: #ffffff;
+    --white: #1a1a1a;
+    --gray-light: #2a2a2a;
+    --gray: #3a3a3a;
+    --gray-dark: #a0a0a0;
+    --shadow: 0 2px 8px rgba(255,255,255,0.04);
+    --shadow-hover: 0 10px 30px rgba(255,255,255,0.1);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--black);
+    line-height: 1.5;
+    background: var(--white);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Прелоадер */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s;
+}
+
+.preloader.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loader {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--gray);
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 16px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.preloader p {
+    color: var(--gray-dark);
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+/* Кнопка темы */
+.theme-toggle {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 99;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    animation: pulse 2s infinite;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1) rotate(180deg);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0,102,204,0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(0,102,204,0); }
+    100% { box-shadow: 0 0 0 0 rgba(0,102,204,0); }
+}
+
+/* Навигация */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray);
+    z-index: 100;
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    box-shadow: var(--shadow);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Логотип Shubaev tour */
+.logo {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.logo-shubaev {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: -0.5px;
+}
+
+.logo-tour {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--blue);
+    text-transform: lowercase;
+}
+
+body.dark-theme .logo-shubaev {
+    color: var(--white);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--black);
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    padding: 5px 0;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--blue);
+    transition: width 0.3s;
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+    width: 100%;
+}
+
+/* Кнопки */
+.btn {
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: var(--transition);
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary {
+    background: var(--black);
+    color: var(--white);
+    padding: 10px 20px;
+}
+
+.btn-primary:hover {
+    background: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-large {
+    padding: 14px 32px;
+    font-size: 15px;
+}
+
+.btn-full {
+    width: 100%;
+    padding: 14px;
+}
+
+/* Бургер */
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 101;
+}
+
+.burger span {
+    width: 24px;
+    height: 2px;
+    background: var(--black);
+    transition: var(--transition);
+}
+
+.burger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.burger.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+.burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Главный экран - исправлено, убран градиент */
+.hero {
+    min-height: 100vh;
+    padding: 140px 0 80px;
+    background: var(--white);
+    position: relative;
+}
+
+.hero-content {
+    max-width: 700px;
+    margin: 0 auto 60px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-subtitle {
+    font-size: 14px;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    font-weight: 400;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--black);
+    animation: fadeInUp 1s ease;
+}
+
+.highlight {
+    color: var(--blue);
+    position: relative;
+    display: inline-block;
+}
+
+.highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: var(--blue);
+    opacity: 0.2;
+    z-index: -1;
+    animation: widthIn 1s ease 0.5s both;
+}
+
+@keyframes widthIn {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+.hero p {
+    font-size: 18px;
+    color: var(--gray-dark);
+    margin-bottom: 30px;
+    animation: fadeInUp 1s ease 0.2s both;
+}
+
+.hero .btn {
+    animation: fadeInUp 1s ease 0.4s both;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.stat-item {
+    text-align: center;
+    animation: fadeInUp 1s ease;
+    animation-fill-mode: both;
+}
+
+.stat-item:nth-child(1) { animation-delay: 0.6s; }
+.stat-item:nth-child(2) { animation-delay: 0.7s; }
+.stat-item:nth-child(3) { animation-delay: 0.8s; }
+
+.stat-number {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 4px;
+    transition: var(--transition);
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--gray-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.hero-scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray-dark);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 1;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 40px;
+    background: var(--gray-dark);
+    animation: scrollDown 2s ease infinite;
+}
+
+@keyframes scrollDown {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    50.1% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* Секции */
+.section {
+    padding: 80px 0;
+    position: relative;
+}
+
+.gray-bg {
+    background: var(--gray-light);
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 48px;
+    color: var(--black);
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-on-scroll {
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards;
+    animation-play-state: paused;
+}
+
+.animate-on-scroll.animated {
+    animation-play-state: running;
+}
+
+/* Сетки */
+.grid {
+    display: grid;
+    gap: 24px;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Карточки */
+.card, .service-card, .review-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+    padding: 32px;
+    border: 1px solid var(--gray);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.card:hover, .service-card:hover, .review-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--blue);
+}
+
+.card-image, .service-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.03;
+    z-index: 0;
+    transition: var(--transition);
+}
+
+.card:hover .card-image,
+.service-card:hover .service-image {
+    opacity: 0.06;
+    transform: scale(1.1);
+}
+
+.card > *:not(.card-image),
+.service-card > *:not(.service-image),
+.review-card > *:not(.reviewer-image) {
+    position: relative;
+    z-index: 1;
+}
+
+.card-icon, .service-icon {
+    font-size: 42px;
+    margin-bottom: 16px;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.card:hover .card-icon,
+.service-card:hover .service-icon {
+    transform: scale(1.1) rotate(5deg);
+    color: var(--blue);
+}
+
+.card h3, .service-card h3, .advantage-item h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: var(--black);
+}
+
+.card p, .service-card p, .advantage-item p {
+    color: var(--gray-dark);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.service-price {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--blue);
+    border-top: 1px solid var(--gray);
+    padding-top: 20px;
+    margin-top: 20px;
+    transition: var(--transition);
+}
+
+.service-card:hover .service-price {
+    transform: scale(1.05);
+}
+
+/* Преимущества */
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.advantage-item {
+    padding: 32px;
+    border: 1px solid var(--gray);
+    border-radius: 12px;
+    background: var(--white);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.advantage-item:hover {
+    transform: translateX(10px);
+    border-color: var(--blue);
+    box-shadow: var(--shadow-hover);
+}
+
+.advantage-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--blue);
+    opacity: 0.3;
+    display: block;
+    margin-bottom: 16px;
+    transition: var(--transition);
+}
+
+.advantage-item:hover .advantage-number {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* Отзывы */
+.reviews-slider {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.reviews-container {
+    display: flex;
+    gap: 24px;
+    transition: transform 0.5s ease;
+}
+
+.review-card {
+    min-width: calc(33.333% - 16px);
+    padding: 32px;
+}
+
+.reviewer-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 2px solid var(--blue);
+    transition: var(--transition);
+}
+
+.review-card:hover .reviewer-image {
+    transform: scale(1.1);
+    border-color: var(--black);
+}
+
+.review-quote {
+    font-size: 64px;
+    color: var(--blue);
+    opacity: 0.2;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-family: serif;
+    z-index: 0;
+}
+
+.review-text {
+    color: var(--gray-dark);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.reviewer-name {
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 4px;
+}
+
+.reviewer-company {
+    font-size: 12px;
+    color: var(--gray-dark);
+    margin-bottom: 8px;
+}
+
+.review-rating {
+    color: var(--blue);
+    letter-spacing: 2px;
+}
+
+.slider-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.slider-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--blue);
+    background: transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 0;
+}
+
+.slider-dot.active,
+.slider-dot:hover {
+    background: var(--blue);
+    transform: scale(1.2);
+}
+
+/* FAQ */
+.faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: var(--white);
+    border: 1px solid var(--gray);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.faq-item:hover {
+    border-color: var(--blue);
+    box-shadow: var(--shadow-hover);
+}
+
+.faq-question {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.faq-question h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--black);
+    transition: var(--transition);
+}
+
+.faq-item:hover .faq-question h3 {
+    color: var(--blue);
+}
+
+.faq-icon {
+    font-size: 24px;
+    color: var(--blue);
+    transition: transform 0.5s ease;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(135deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--gray-light);
+}
+
+.faq-item.active .faq-answer {
+    max-height: 200px;
+}
+
+.faq-answer p {
+    padding: 0 24px 24px;
+    color: var(--gray-dark);
+    font-size: 14px;
+}
+
+/* Контакты */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background: var(--white);
+    border: 1px solid var(--gray);
+    border-radius: 16px;
+    padding: 48px;
+    transition: var(--transition);
+}
+
+.contact-wrapper:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: var(--blue);
+}
+
+.contact-info h2 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--black);
+}
+
+.contact-info p {
+    color: var(--gray-dark);
+    margin-bottom: 32px;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: var(--transition);
+}
+
+.contact-item:hover {
+    transform: translateX(10px);
+}
+
+.contact-icon {
+    font-size: 24px;
+    color: var(--blue);
+    transition: var(--transition);
+}
+
+.contact-item:hover .contact-icon {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.contact-item strong {
+    color: var(--black);
+}
+
+.contact-item a {
+    color: var(--gray-dark);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.contact-item a:hover {
+    color: var(--blue);
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select,
+.popup-content input,
+.popup-content select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 16px;
+    border: 1px solid var(--gray);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background: var(--white);
+    color: var(--black);
+    transition: var(--transition);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.popup-content input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--blue-light);
+    transform: scale(1.02);
+}
+
+/* Футер */
+footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 48px 0;
+    transition: background-color 0.3s;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+footer .logo-shubaev {
+    color: var(--white);
+}
+
+footer .logo-tour {
+    color: var(--blue);
+}
+
+.footer-links {
+    display: flex;
+    gap: 32px;
+}
+
+.footer-links a {
+    color: var(--gray-dark);
+    text-decoration: none;
+    font-size: 14px;
+    transition: var(--transition);
+    position: relative;
+}
+
+.footer-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--blue);
+    transition: width 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+.footer-links a:hover::after {
+    width: 100%;
+}
+
+.footer-copy {
+    color: var(--gray-dark);
+    font-size: 14px;
+}
+
+/* Попап */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.popup.show {
+    display: flex;
+}
+
+.popup-content {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.popup-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--gray-dark);
+    transition: var(--transition);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.popup-close:hover {
+    color: var(--blue);
+    background: var(--gray-light);
+    transform: rotate(90deg);
+}
+
+.popup-content h3 {
+    margin-bottom: 24px;
+    font-size: 24px;
+    color: var(--black);
+}
+
+/* WhatsApp кнопка */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 30px;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    transition: var(--transition);
+    z-index: 98;
+    animation: whatsappPulse 2s infinite;
+}
+
+@keyframes whatsappPulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1) rotate(360deg);
+}
+
+/* Scroll top */
+.scroll-top {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--black);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 98;
+    font-size: 20px;
+    box-shadow: var(--shadow);
+}
+
+.scroll-top.show {
+    opacity: 1;
+    visibility: visible;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+.scroll-top:hover {
+    background: var(--blue);
+    transform: scale(1.1);
+}
+
+/* Адаптация */
+@media (max-width: 992px) {
+    .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .review-card {
+        min-width: calc(50% - 12px);
+    }
+}
+
+@media (max-width: 768px) {
+    .logo-shubaev {
+        font-size: 18px;
+    }
+    
+    .logo-tour {
+        font-size: 16px;
+    }
+    
+    .nav-menu {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: var(--white);
+        flex-direction: column;
+        padding: 80px 30px;
+        gap: 20px;
+        box-shadow: var(--shadow);
+        transition: right 0.3s ease;
+        z-index: 100;
+    }
+    
+    .nav-menu.active {
+        right: 0;
+        display: flex;
+    }
+    
+    .nav-container .btn-primary {
+        display: none;
+    }
+    
+    .burger {
+        display: flex;
+    }
+    
+    .hero h1 {
+        font-size: 36px;
+    }
+    
+    .hero-stats {
+        flex-direction: column;
+        gap: 30px;
+        align-items: center;
+    }
+    
+    .grid-2,
+    .grid-3,
+    .advantages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .review-card {
+        min-width: 100%;
+    }
+    
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+        padding: 32px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+    }
+    
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .theme-toggle,
+    .whatsapp-btn,
+    .scroll-top {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+    
+    .theme-toggle {
+        bottom: 90px;
+    }
+    
+    .scroll-top {
+        bottom: 90px;
+        right: 90px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+    
+    .hero {
+        padding: 120px 0 60px;
+    }
+    
+    .section {
+        padding: 60px 0;
+    }
+    
+    .section-title {
+        font-size: 28px;
+    }
+    
+    .card,
+    .service-card,
+    .advantage-item,
+    .review-card {
+        padding: 24px;
+    }
+    
+    .contact-wrapper {
+        padding: 24px;
+    }
+    
+    .popup-content {
+        padding: 30px 20px;
+    }
+    
+    .theme-toggle,
+    .whatsapp-btn,
+    .scroll-top {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+    
+    .theme-toggle {
+        bottom: 80px;
+    }
+    
+    .scroll-top {
+        bottom: 80px;
+        right: 80px;
+    }
+}

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubaev tour | Бизнес в Дубае</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Прелоадер -->
+<div class="preloader">
+    <div class="preloader-content">
+        <div class="loader"></div>
+        <p>Shubaev tour</p>
+    </div>
+</div>
+
+<!-- Кнопка переключения темы -->
+<button class="theme-toggle" id="themeToggle">🌙</button>
+
+<!-- Навигация -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <span class="logo-shubaev">Shubaev</span>
+            <span class="logo-tour">tour</span>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="#home">Главная</a>
+            <a href="#about">ОАЭ</a>
+            <a href="#services">Услуги</a>
+            <a href="#advantages">Преимущества</a>
+            <a href="#reviews">Отзывы</a>
+            <a href="#faq">FAQ</a>
+        </div>
+        
+        <button class="btn btn-primary" id="openPopupNav">Консультация</button>
+        
+        <div class="burger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- Главная -->
+<section id="home" class="hero">
+    <div class="hero-bg">
+        <div class="hero-shape hero-shape-1"></div>
+        <div class="hero-shape hero-shape-2"></div>
+    </div>
+    
+    <div class="container">
+        <div class="hero-content animate-on-load">
+            <div class="hero-subtitle">Shubaev tour</div>
+            <h1>Открытие бизнеса в <span class="highlight">Дубае</span></h1>
+            <p>Помогаем предпринимателям зарегистрировать компанию в ОАЭ, получить лицензию и выйти на международный рынок.</p>
+            <button class="btn btn-primary btn-large" id="openPopupHero">Получить консультацию</button>
+        </div>
+        
+        <div class="hero-stats">
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number" data-target="10">0</div>
+                <div class="stat-label">лет опыта</div>
+            </div>
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number" data-target="300">0</div>
+                <div class="stat-label">компаний</div>
+            </div>
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number" data-target="40">0</div>
+                <div class="stat-label">free zones</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="hero-scroll">
+        <span>scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- ОАЭ -->
+<section id="about" class="section">
+    <div class="container">
+        <h2 class="section-title animate-on-scroll">Почему <span class="highlight">ОАЭ</span></h2>
+        
+        <div class="grid grid-2">
+            <div class="card animate-on-scroll" style="animation-delay: 0.1s">
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dubai" class="card-image">
+                <div class="card-icon">🌍</div>
+                <h3>Международный центр</h3>
+                <p>Дубай — один из крупнейших финансовых и торговых центров мира с развитой инфраструктурой.</p>
+            </div>
+            <div class="card animate-on-scroll" style="animation-delay: 0.2s">
+                <img src="https://images.unsplash.com/photo-1579678714877-ba30d7b721ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Business" class="card-image">
+                <div class="card-icon">📈</div>
+                <h3>Стабильная экономика</h3>
+                <p>Экономика ОАЭ считается одной из самых стабильных в регионе с высоким уровнем защиты инвестиций.</p>
+            </div>
+            <div class="card animate-on-scroll" style="animation-delay: 0.3s">
+                <img src="https://images.unsplash.com/photo-1621504450181-5d356f61d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tax" class="card-image">
+                <div class="card-icon">💰</div>
+                <h3>Налоговые льготы</h3>
+                <p>Во многих свободных зонах отсутствует налог на прибыль, 0% НДС для многих видов деятельности.</p>
+            </div>
+            <div class="card animate-on-scroll" style="animation-delay: 0.4s">
+                <img src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Office" class="card-image">
+                <div class="card-icon">🏢</div>
+                <h3>100% владение</h3>
+                <p>Иностранные предприниматели могут полностью владеть бизнесом без местного партнера.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Услуги -->
+<section id="services" class="section gray-bg">
+    <div class="container">
+        <h2 class="section-title animate-on-scroll">Наши <span class="highlight">услуги</span></h2>
+        
+        <div class="grid grid-3">
+            <div class="service-card animate-on-scroll" style="animation-delay: 0.1s">
+                <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Registration" class="service-image">
+                <div class="service-icon">📋</div>
+                <h3>Регистрация компании</h3>
+                <p>Полное сопровождение открытия бизнеса в Free Zone или Mainland</p>
+                <div class="service-price">от $4,900</div>
+            </div>
+            
+            <div class="service-card animate-on-scroll" style="animation-delay: 0.2s">
+                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Bank" class="service-image">
+                <div class="service-icon">🏦</div>
+                <h3>Банковский счет</h3>
+                <p>Открытие счетов в банках ОАЭ, помощь с документами и прохождением комплаенс</p>
+                <div class="service-price">от $2,500</div>
+            </div>
+            
+            <div class="service-card animate-on-scroll" style="animation-delay: 0.3s">
+                <img src="https://images.unsplash.com/photo-1589652717521-10c0d092dea9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Visa" class="service-image">
+                <div class="service-icon">🛂</div>
+                <h3>Резидентская виза</h3>
+                <p>Получение Emirates ID и резидентской визы для вас и вашей семьи</p>
+                <div class="service-price">от $1,200</div>
+            </div>
+            
+            <div class="service-card animate-on-scroll" style="animation-delay: 0.4s">
+                <img src="https://images.unsplash.com/photo-1554224154-22dec7ec8818?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Accounting" class="service-image">
+                <div class="service-icon">📊</div>
+                <h3>Бухгалтерия</h3>
+                <p>Ведение учета, подготовка отчетности, налоговое планирование</p>
+                <div class="service-price">от $300/мес</div>
+            </div>
+            
+            <div class="service-card animate-on-scroll" style="animation-delay: 0.5s">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="License" class="service-image">
+                <div class="service-icon">📝</div>
+                <h3>Лицензирование</h3>
+                <p>Получение профессиональных, коммерческих и промышленных лицензий</p>
+                <div class="service-price">от $3,200</div>
+            </div>
+            
+            <div class="service-card animate-on-scroll" style="animation-delay: 0.6s">
+                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Office" class="service-image">
+                <div class="service-icon">🏢</div>
+                <h3>Офис и PRO</h3>
+                <p>Аренда офиса, виртуальный офис, PRO-сопровождение</p>
+                <div class="service-price">от $1,800/год</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Преимущества -->
+<section id="advantages" class="section">
+    <div class="container">
+        <h2 class="section-title animate-on-scroll">Почему <span class="highlight">Shubaev tour</span></h2>
+        
+        <div class="advantages-grid">
+            <div class="advantage-item animate-on-scroll" style="animation-delay: 0.1s">
+                <div class="advantage-number">01</div>
+                <h3>10 лет опыта</h3>
+                <p>Работаем с 2014 года, открыли более 300 компаний</p>
+            </div>
+            <div class="advantage-item animate-on-scroll" style="animation-delay: 0.2s">
+                <div class="advantage-number">02</div>
+                <h3>Офис в Дубае</h3>
+                <p>Находимся в Дубае и решаем вопросы без посредников</p>
+            </div>
+            <div class="advantage-item animate-on-scroll" style="animation-delay: 0.3s">
+                <div class="advantage-number">03</div>
+                <h3>Все free zones</h3>
+                <p>Работаем со всеми свободными экономическими зонами</p>
+            </div>
+            <div class="advantage-item animate-on-scroll" style="animation-delay: 0.4s">
+                <div class="advantage-number">04</div>
+                <h3>Прозрачные цены</h3>
+                <p>Фиксированная стоимость без скрытых платежей</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Отзывы -->
+<section id="reviews" class="section gray-bg">
+    <div class="container">
+        <h2 class="section-title animate-on-scroll">Отзывы <span class="highlight">клиентов</span></h2>
+        
+        <div class="reviews-slider">
+            <div class="reviews-container">
+                <div class="review-card animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Client" class="reviewer-image">
+                    <div class="review-quote">"</div>
+                    <p class="review-text">Открыл компанию в DMCC за 8 дней. Всё сделали быстро, четко, без лишних вопросов. Отдельное спасибо за помощь с банковским счетом.</p>
+                    <div class="reviewer">
+                        <div class="reviewer-name">Алексей Иванов</div>
+                        <div class="reviewer-company">DMCC, трейдинг</div>
+                        <div class="review-rating">★★★★★</div>
+                    </div>
+                </div>
+                
+                <div class="review-card animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Client" class="reviewer-image">
+                    <div class="review-quote">"</div>
+                    <p class="review-text">Регистрировала компанию в IFZA. Цена приятно удивила, всё в рамках бюджета. Уже получила визу и Emirates ID. Рекомендую!</p>
+                    <div class="reviewer">
+                        <div class="reviewer-name">Елена Соколова</div>
+                        <div class="reviewer-company">IFZA, консалтинг</div>
+                        <div class="review-rating">★★★★★</div>
+                    </div>
+                </div>
+                
+                <div class="review-card animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Client" class="reviewer-image">
+                    <div class="review-quote">"</div>
+                    <p class="review-text">Обращался за открытием счета в банке. Помогли собрать документы, прошли комплаенс с первого раза. Спасибо команде Shubaev tour!</p>
+                    <div class="reviewer">
+                        <div class="reviewer-name">Дмитрий Петров</div>
+                        <div class="reviewer-company">Mashreq Bank</div>
+                        <div class="review-rating">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slider-controls">
+                <button class="slider-dot active"></button>
+                <button class="slider-dot"></button>
+                <button class="slider-dot"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+    <div class="container">
+        <h2 class="section-title animate-on-scroll">Частые <span class="highlight">вопросы</span></h2>
+        
+        <div class="faq-list">
+            <div class="faq-item animate-on-scroll">
+                <div class="faq-question">
+                    <h3>Сколько времени занимает регистрация?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>В среднем регистрация занимает от 7 до 10 рабочих дней. Это включает резервирование названия, подготовку документов и получение лицензии. Открытие банковского счета может занять еще 5-10 дней.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item animate-on-scroll">
+                <div class="faq-question">
+                    <h3>Нужно ли лично приезжать в Дубай?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Большинство процессов можно пройти удаленно. Личное присутствие требуется только для сдачи биометрии на Emirates ID и для открытия счета в некоторых банках.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item animate-on-scroll">
+                <div class="faq-question">
+                    <h3>Какой минимальный бюджет?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Минимальный бюджет для открытия компании в free zone — от 5,000 AED (около $1,400). В эту сумму входит лицензия, регистрационные сборы и наши услуги.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item animate-on-scroll">
+                <div class="faq-question">
+                    <h3>Нужен ли местный партнер?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>В свободных экономических зонах (free zones) местный партнер не требуется — вы можете владеть компанией на 100%.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Контакты -->
+<section class="section gray-bg">
+    <div class="container">
+        <div class="contact-wrapper animate-on-scroll">
+            <div class="contact-info">
+                <h2>Свяжитесь <span class="highlight">с нами</span></h2>
+                <p>Ответим на все вопросы и поможем рассчитать стоимость</p>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <div>
+                            <strong>Телефон / WhatsApp</strong><br>
+                            <a href="tel:+971123456789">+971 12 345 6789</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <div>
+                            <strong>Email</strong><br>
+                            <a href="mailto:info@shubaev-tour.ae">info@shubaev-tour.ae</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <strong>Офис</strong><br>
+                            Dubai Silicon Oasis
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <form class="contact-form" id="contactForm">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="tel" placeholder="Телефон" required>
+                <input type="email" placeholder="Email">
+                <textarea placeholder="Ваш вопрос" rows="3"></textarea>
+                <button type="submit" class="btn btn-primary btn-full">Отправить</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Футер -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="logo-shubaev">Shubaev</span>
+                <span class="logo-tour">tour</span>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Главная</a>
+                <a href="#about">ОАЭ</a>
+                <a href="#services">Услуги</a>
+                <a href="#advantages">Преимущества</a>
+                <a href="#reviews">Отзывы</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="footer-copy">© 2026 Shubaev tour</div>
+        </div>
+    </div>
+</footer>
+
+<!-- Попап -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <span class="popup-close">×</span>
+        <h3>Получить консультацию</h3>
+        <form id="popupForm">
+            <input type="text" placeholder="Ваше имя" required>
+            <input type="tel" placeholder="Телефон" required>
+            <input type="text" placeholder="Telegram (необязательно)">
+            <button type="submit" class="btn btn-primary btn-full">Отправить</button>
+        </form>
+    </div>
+</div>
+
+<!-- Кнопка WhatsApp -->
+<a href="https://wa.me/971123456789" class="whatsapp-btn" target="_blank">
+    <span>💬</span>
+</a>
+
+<!-- Кнопка наверх -->
+<div class="scroll-top">↑</div>
+
+<script src="script.js"></script>
+</body>
+</html>
